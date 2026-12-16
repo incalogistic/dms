@@ -891,7 +891,7 @@ window.I18N = {
     "f.IsApproved": "อนุมัติแล้ว",
     "f.ContactName": "ชื่อผู้ติดต่อ",
     "f.KeyAccount": "ลูกค้ารายสำคัญ",
-    "f.CustomerChannel": "ช่องทางลูกค้า",
+    "f.CustomerChannel": "ประเภทร้านค้า",
     "f.PriceGroup": "กลุ่มราคา",
     "f.IsTaxable": "ต้องเสีย VAT",
     "f.IsBlocked": "ระงับการขาย",
@@ -916,7 +916,7 @@ window.I18N = {
     "mst.lookups": "ตัวเลือก",
     "lk.CLASSIFICATION": "ระดับลูกค้า",
     "lk.AREA": "พื้นที่ขาย",
-    "lk.CUSTOMER_CHANNEL": "ช่องทางลูกค้า",
+    "lk.CUSTOMER_CHANNEL": "ประเภทร้านค้า",
     "lk.KEY_ACCOUNT": "ลูกค้ารายสำคัญ",
     "lk.PRICE_GROUP": "กลุ่มราคา",
     "lk.OWNERSHIP_TYPE": "ประเภทเจ้าของ",
@@ -1217,7 +1217,7 @@ window.I18N = {
     "f.IsApproved": "Is approved",
     "f.ContactName": "Contact name",
     "f.KeyAccount": "Key account",
-    "f.CustomerChannel": "Customer channel",
+    "f.CustomerChannel": "Shoptype",
     "f.PriceGroup": "Price group",
     "f.IsTaxable": "Is taxable",
     "f.IsBlocked": "Is blocked",
@@ -1242,7 +1242,7 @@ window.I18N = {
     "mst.lookups": "Dropdown options",
     "lk.CLASSIFICATION": "Classification",
     "lk.AREA": "Area",
-    "lk.CUSTOMER_CHANNEL": "Customer channel",
+    "lk.CUSTOMER_CHANNEL": "Shoptype",
     "lk.KEY_ACCOUNT": "Key account",
     "lk.PRICE_GROUP": "Price group",
     "lk.OWNERSHIP_TYPE": "Ownership type",
@@ -5489,7 +5489,7 @@ window.I18N = {
       };
       if ($('#cImp')) $('#cImp').onclick = function () {
         importCsvDialog(t('cust.importTitle'), 'CustomerId,Name,AltName,TaxId,BranchType,BranchNo,Address,Province,District,Subdistrict,Postcode,Phone,Email,ContactName,' +
-          'CustomerChannel,KeyAccount,PriceGroup,PaymentType,CreditDays,CreditLimit,DiscountRate,IsTaxable,IsBlocked,SalesRepId,Area,Classification,ShopType,Status',
+          'CustomerChannel,KeyAccount,PriceGroup,PaymentType,CreditDays,CreditLimit,DiscountRate,IsTaxable,IsBlocked,SalesRepId,Area,Classification,Status',
           function (rows) { return call('apiCustomerImport', rows); }, function () { S.parties = {}; return call('apiLookups').then(function (lk) { S.lookups = lk; reload(1); }); },
           t('cust.importHint'));
       };
@@ -5588,7 +5588,7 @@ window.I18N = {
           '</div></div>' +
           // ---------- OTHER ----------
           '<div class="gap"></div><div class="card-title"><h3>' + t('cust.secOther') + '</h3></div>' +
-          '<div class="cust-other">' + lkSel('SHOP_TYPE', 'ShopType', false) + lkSel('OWNERSHIP_TYPE', 'OwnershipType', false) +
+          '<div class="cust-other">' + lkSel('OWNERSHIP_TYPE', 'OwnershipType', false) +
           lkSel('VISIT_FREQUENCY', 'VisitFrequency', false) + '</div>' +
           '<div class="field"><label>' + t('cust.visitDays') + '</label><div class="vd-row">' + [1, 2, 3, 4, 5, 6, 0].map(function (d) {
             var on = String(c.VisitDays || '').split(',').indexOf(String(d)) >= 0;
@@ -6454,7 +6454,7 @@ window.I18N = {
   // ===============================================================
   R.custOptions = {
     title: 'menu.custOptions',
-    render: function (el, p) { return R.masters.render(el, { tab: 'lk', type: p.type || 'SHOP_TYPE', custOnly: true }); }
+    render: function (el, p) { return R.masters.render(el, { tab: 'lk', type: p.type || 'CUSTOMER_CHANNEL', custOnly: true }); }
   };
   R.masters = {
     title: 'menu.masters',
@@ -6524,7 +6524,7 @@ window.I18N = {
       }
       if (tab === 'lk') {
         return call('apiLookupList').then(function (d) {
-          var CUST_TYPES = ['SHOP_TYPE', 'CLASSIFICATION', 'KEY_ACCOUNT', 'CUSTOMER_CHANNEL', 'AREA', 'OWNERSHIP_TYPE', 'VISIT_FREQUENCY', 'PRICE_GROUP'];
+          var CUST_TYPES = ['CUSTOMER_CHANNEL', 'CLASSIFICATION', 'KEY_ACCOUNT', 'AREA', 'OWNERSHIP_TYPE', 'VISIT_FREQUENCY', 'PRICE_GROUP'];
           if (p.custOnly) d.types = CUST_TYPES.filter(function (x) { return d.types.indexOf(x) >= 0; });
           var type = d.types.indexOf(p.type) >= 0 ? p.type : d.types[0];
           var rows = d.rows.filter(function (r) { return r.Type === type; }).sort(function (a, b) { return Number(a.SortOrder) - Number(b.SortOrder); });
