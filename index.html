@@ -820,7 +820,7 @@ window.I18N = {
     'set.company': 'ข้อมูลบริษัท (แสดงบนเอกสาร)', 'set.doc': 'เอกสารและภาษี', 'set.van': 'สต็อกและรถแวน', 'set.security': 'ความปลอดภัย', 'set.notify': 'การแจ้งเตือน',
     'set.warn': 'เตือน', 'set.block': 'ห้ามบันทึก',
     'mst.warehouses': 'คลัง / รถแวน', 'mst.reps': 'พนักงานขาย', 'mst.docTypes': 'ประเภทเอกสาร', 'mst.newVan': 'เพิ่มคลัง / รถ',
-    'mst.vanHint': 'ผูกแวนเซลล์กับรถได้ที่เมนู "ผู้ใช้"', 'mst.newDocType': 'เพิ่มประเภทเอกสาร', 'mst.approvalSteps': 'ขั้นตอนอนุมัติ',
+    'f.SpareOf': 'คลังสำรองของรถ', 'mst.spareOf': 'คลังสำรองของ {name}', 'mst.notSpare': 'ไม่ใช่ (เป็นรถหลัก)', 'mst.spareHint': 'เลือกรถหลัก ถ้าคลังนี้เป็นของสำรองบนรถคันเดียวกัน', 'doc.noExpress': 'คลังสำรอง · ไม่ส่ง Express', 'ERR_SPARE_MIX': 'รวมบิลคลังสำรองกับบิลปกติในใบเดียวกันไม่ได้ เพราะบิลคลังสำรองไม่ส่งเข้า Express กรุณาแยกใบ', 'ERR_SPARE_MOVE': 'คลังสำรองโหลด คืน หรือโอนสินค้าไม่ได้ ให้ใช้ใบปรับปรุงสต็อกเท่านั้น', 'ERR_SPARE_BUSY': 'เปลี่ยนไม่ได้ {name} ยังมีของ บิล เอกสารค้าง หรือผูกกับผู้ใช้อยู่ ต้องเคลียร์ให้หมดก่อน', 'mst.vanHint': 'ผูกแวนเซลล์กับรถได้ที่เมนู "ผู้ใช้"', 'mst.newDocType': 'เพิ่มประเภทเอกสาร', 'mst.approvalSteps': 'ขั้นตอนอนุมัติ',
     'mst.noApproval': 'ไม่ต้องอนุมัติ', 'mst.addStep': 'เพิ่มขั้น', 'mst.saveSteps': 'บันทึกขั้นอนุมัติ', 'mst.anyInRole': 'ใครก็ได้ในบทบาทนี้',
     'mst.docTypeHint': 'ประเภทเอกสารใหม่ใช้เก็บเอกสารทั่วไป (ไม่กระทบสต็อก) บันทึกแล้วจึงตั้งขั้นอนุมัติได้',
     'prof.install': 'ติดตั้งเป็นแอปบนมือถือ', 'prof.installHint': 'Android (Chrome): เปิดลิงก์ระบบ → แตะ ⋮ มุมขวาบน → "เพิ่มลงในหน้าจอหลัก"',
@@ -1240,7 +1240,7 @@ window.I18N = {
     'set.company': 'Company (printed on documents)', 'set.doc': 'Documents & tax', 'set.van': 'Stock & vans', 'set.security': 'Security', 'set.notify': 'Notifications',
     'set.warn': 'Warn', 'set.block': 'Block',
     'mst.warehouses': 'Warehouses / vans', 'mst.reps': 'Sales reps', 'mst.docTypes': 'Document types', 'mst.newVan': 'Add warehouse / van',
-    'mst.vanHint': 'Assign van users to a van in the "Users" menu', 'mst.newDocType': 'Add document type', 'mst.approvalSteps': 'Approval steps',
+    'f.SpareOf': 'Spare warehouse of van', 'mst.spareOf': 'Spare of {name}', 'mst.notSpare': 'No (main van)', 'mst.spareHint': 'choose the van if this is spare stock on the same van', 'doc.noExpress': 'Spare warehouse, not sent to Express', 'ERR_SPARE_MIX': 'Spare-warehouse bills and normal bills cannot be in one document', 'ERR_SPARE_MOVE': 'Spare warehouses cannot be loaded, returned or transferred. Use a stock adjustment.', 'ERR_SPARE_BUSY': '{name} still has stock, bills, open documents or a user. Clear them first.', 'mst.vanHint': 'Assign van users to a van in the "Users" menu', 'mst.newDocType': 'Add document type', 'mst.approvalSteps': 'Approval steps',
     'mst.noApproval': 'No approval', 'mst.addStep': 'Add step', 'mst.saveSteps': 'Save steps', 'mst.anyInRole': 'Anyone in this role',
     'mst.docTypeHint': 'New types store general documents (no stock effect). Save first, then set approval steps.',
     'prof.install': 'Install on your phone', 'prof.installHint': 'Android (Chrome): open the app link → tap ⋮ (top right) → "Add to Home screen"',
@@ -3249,7 +3249,7 @@ window.I18N = {
         if (a.delete) acts += btn('delete', t('delete'), 'btn-danger', 'trash');
 
         var kv = function (k, v) { return v === '' || v === undefined || v === null ? '' : '<div><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div></div>'; };
-        var html = '<div class="doc-head">' + typeBadge(d.DocType) + '<span class="no">' + esc(docNoText(d.DocNo)) + '</span>' + stBadge(d.Status) +
+        var html = '<div class="doc-head">' + typeBadge(d.DocType) + '<span class="no">' + esc(docNoText(d.DocNo)) + '</span>' + stBadge(d.Status) + (yesNo(d.NoExpress) ? '<span class="badge">' + esc(t('doc.noExpress')) + '</span>' : '') +
           payBadge(d) + (d.FulfillStatus ? stBadge(d.FulfillStatus) : '') +
           (d.ReviewStatus ? '<span class="badge ' + esc(d.ReviewStatus === 'PENDING' ? 'PENDING' : d.ReviewStatus) + '">' + esc(t('rv.' + d.ReviewStatus)) + '</span>' : '') +
           '<span class="muted small">v' + esc(d.CurrentVersion) + '</span></div>';
@@ -3753,7 +3753,7 @@ window.I18N = {
     }
     if (noVat) ed.h.VatType = 'NONE';
     var whs = S.lookups.warehouses || [];
-    var whOpts = function (types) { return whs.filter(function (w) { return types.indexOf(w.type) >= 0; }).map(function (w) { return { v: w.id, l: w.name }; }); };
+    var whOpts = function (types) { return whs.filter(function (w) { return types.indexOf(w.type) >= 0 && !(w.spareOf && ['TF', 'VL', 'VU'].indexOf(type) >= 0); }).map(function (w) { return { v: w.id, l: w.name }; }); };
     var reps = S.lookups.salesReps || [];
     var repOpts = [{ v: '', l: t('pleaseSelect') }].concat(reps.map(function (r) { return { v: r.id, l: r.id + ' ' + r.name }; }));
     var vanSale = isVan && type === 'INV' && !ed.docId;
@@ -6450,7 +6450,7 @@ window.I18N = {
   function userForm(u) {
     var isNew = !u;
     u = u || { RoleCode: 'VAN', Language: 'th', Active: 'TRUE' };
-    var vans = (S.lookups.warehouses || []).filter(function (w) { return w.type === 'VAN'; });
+    var vans = (S.lookups.warehouses || []).filter(function (w) { return w.type === 'VAN' && !w.spareOf; });
     var html = '<div class="grid grid-2" id="uf">' +
       U.field(t('f.Username') + ' — ' + t('user.usernameHint'), U.inputH('Username', u.Username, 'maxlength="20" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:1px"'), true) +
       U.field(t('f.FullName'), U.inputH('FullName', u.FullName), true) +
@@ -6677,7 +6677,7 @@ window.I18N = {
       if (tab === 'wh') {
         return call('apiWarehouseList').then(function (list) {
           el.innerHTML = head + '<div class="btn-row" style="margin-bottom:12px"><button class="btn btn-primary" id="wNew" type="button">' + icon('plus') + t('mst.newVan') + '</button></div><div class="card">' +
-            U.table([{ key: 'WarehouseId', label: 'ID' }, { key: 'Name', label: t('f.Name') }, { key: 'Type', label: t('f.Type'), fmt: function (w) { return esc(t('wt.' + w.Type)); } },
+            U.table([{ key: 'WarehouseId', label: 'ID' }, { key: 'Name', label: t('f.Name') }, { key: 'Type', label: t('f.Type'), fmt: function (w) { return esc(t('wt.' + w.Type)) + (w.SpareOf ? '<div class="muted small">' + esc(t('mst.spareOf', { name: U.whName(w.SpareOf) })) + '</div>' : ''); } },
                      { key: 'DocCode', label: t('f.DocCode') }, { key: 'VanPlate', label: t('f.VanPlate') }, { key: 'OwnerName', label: t('f.Owner') }, { key: 'Active', label: t('f.Status'), fmt: function (w) { return stBadge(yesNo(w.Active) ? 'ACTIVE' : 'INACTIVE'); } }],
               list, { onRow: whForm }) + '</div><p class="muted small">' + t('mst.vanHint') + '</p>';
           bindTabs();
@@ -6692,6 +6692,7 @@ window.I18N = {
             U.field(t('f.Name'), U.inputH('Name', w.Name), true) +
             (isNew ? U.field(t('f.Type'), U.selectH('Type', ['VAN', 'MAIN', 'DAMAGED', 'OTHER'].map(function (v) { return { v: v, l: t('wt.' + v) }; }), w.Type)) : '') +
             U.field(t('f.VanPlate'), U.inputH('VanPlate', w.VanPlate)) +
+            (w.Type === 'VAN' || isNew ? U.field(t('f.SpareOf') + ' — ' + t('mst.spareHint'), U.selectH('SpareOf', [{ v: '', l: t('mst.notSpare') }].concat((S.lookups.warehouses || []).filter(function (x) { return x.type === 'VAN' && !x.spareOf && x.id !== w.WarehouseId; }).map(function (x) { return { v: x.id, l: x.name + ' (' + x.id + ')' }; })), w.SpareOf || '')) : '') +
             (w.Type === 'VAN' || isNew ? U.field(t('f.DocCode') + ' — ' + t('mst.docCodeHint'), U.inputH('DocCode', w.DocCode, 'maxlength="6" style="text-transform:uppercase" placeholder="01"')) : '') +
             '<label class="check"><input type="checkbox" name="Active"' + (yesNo(w.Active) ? ' checked' : '') + '>' + t('st.ACTIVE') + '</label></div>',
           foot: '<button class="btn btn-primary" data-s type="button">' + t('save') + '</button>' });
@@ -7353,9 +7354,9 @@ window.I18N = {
           (h.TransferSales ? '<label class="vd" style="display:block;margin:6px 0 12px"><input type="checkbox" id="vcTr"> ' + esc(t('vc.trOk', { n: money(h.TransferSales) })) + '</label>' : '') +
           (bad.length ? '<div class="alert warn">' + esc(t('vc.adjNote', { n: bad.length })) + '</div>' : '') +
           '<div class="btn-row"><button class="btn btn-ok" id="vcOk" type="button">' + icon('check') + t('vc.confirm') + '</button><button class="btn btn-warn" id="vcBack" type="button">' + t('vc.return') + '</button></div></div>' : '') +
-        (h.AdjDocId ? '<div class="card">' + t('vc.adjDoc') + ' <a class="chip" data-doc="' + esc(h.AdjDocId) + '">' + esc(h.AdjDocNo) + '</a></div>' : '') +
+        (h.adjDocs.length ? '<div class="card">' + t('vc.adjDoc') + h.adjDocs.map(function (a) { return ' <a class="chip" data-doc="' + esc(a.id) + '">' + esc(a.no) + '</a>'; }).join('') + '</div>' : '') +
         '<div class="card"><div class="card-title"><h3>' + t('vc.goods') + '</h3>' + (bad.length ? '<span class="badge REJECTED">' + esc(t('vc.nBad', { n: bad.length })) + '</span>' : '<span class="badge APPROVED">' + t('vc.match') + '</span>') + '</div>' + U.table([
-          { key: 'name', label: t('f.Product'), fmt: function (x) { return '<b>' + esc(x.name) + '</b><div class="muted small">' + esc(x.code) + '</div>'; } }
+          { key: 'name', label: t('f.Product'), fmt: function (x) { return '<b>' + esc(x.name) + '</b><div class="muted small">' + esc(x.code) + (g.multi ? ' · ' + esc(x.whName) : '') + '</div>'; } }
         ].concat([['Opening', 'vc.opening'], ['Loaded', 'vc.loaded'], ['Sold', 'vc.sold'], ['Returned', 'vc.returned'], ['Unloaded', 'vc.unloaded'], ['Adjusted', 'vc.adjusted'], ['SystemQty', 'vc.must'], ['CountedQty', 'vc.counted']].filter(function (c) {
           return ['SystemQty', 'CountedQty', 'Sold', 'Loaded', 'Opening'].indexOf(c[0]) >= 0 || g.items.some(function (x) { return x[c[0]]; });
         }).map(function (c) { return { key: c[0], label: t(c[1]), type: 'qty', fmt: function (x) { return x[c[0]] || c[0] === 'CountedQty' || c[0] === 'SystemQty' ? esc(vcQty(x, x[c[0]])) : '-'; } }; })).concat([
