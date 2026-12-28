@@ -1569,8 +1569,8 @@ window.I18N = {
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function num(v) { var n = Number(String(v === undefined || v === null ? '' : v).replace(/,/g, '')); return isFinite(n) ? n : 0; }
-  function r2(n) { return Math.round((num(n) + Number.EPSILON) * 100) / 100; }
-  function rn(n, d) { var f = Math.pow(10, d); return Math.round((num(n) + Number.EPSILON) * f) / f; }
+  function r2(n) { var x = num(n), v = Math.abs(x) * 100, r = Math.round(v + v * 1e-14) / 100; return x < 0 && r ? -r : r; }
+  function rn(n, d) { var f = Math.pow(10, d); var x = num(n), v = Math.abs(x) * f, r = Math.round(v + v * 1e-14) / f; return x < 0 && r ? -r : r; }
   function money(n) {
     var v = r2(n);
     return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -6193,7 +6193,7 @@ window.I18N = {
   };
   var rptHasDate = function (id) { return (RPT_FILTERS[id] || []).some(function (s) { return Array.isArray(s) && s[0] === 'date'; }); };
   var RPT_ROW_LIMIT = 3000;
-  var r2 = function (n) { return Math.round((num(n) + Number.EPSILON) * 100) / 100; };
+  var r2 = function (n) { var x = num(n), v = Math.abs(x) * 100, r = Math.round(v + v * 1e-14) / 100; return x < 0 && r ? -r : r; };
 
   R.rpt = {
     title: function (p) { var k = 'rm.' + (p.id || ''), x = t(k); return t('menu.reports') + ' · ' + (x !== k ? x : String(p.id || '').replace(/([a-z])([A-Z])/g, '$1 $2')); }, nav: 'rpt',
