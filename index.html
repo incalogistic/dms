@@ -1002,6 +1002,97 @@ window.I18N = {
     'ERR_VAN_PAY_KIND': 'แวนเซลล์รับชำระได้เฉพาะ เงินสด / โอน / QR', 'ERR_COLLECT_FIRST': 'ต้องรับชำระบิล {no} ({name}) ก่อน จึงจะขายร้านถัดไปได้',
     'ERR_STOCK_SHORT': 'สต็อกไม่พอ: {code} {name} ที่ {wh} คงเหลือ {have} ต้องการ {need} {unit}',
     'WARN_STOCK_SHORT': 'แจ้งเตือนสต็อก: {name} ที่ {wh} คงเหลือ {have} แต่ใช้ {need} {unit}', 'ERR_PICK_NONE': 'เลือกใบสั่งขายที่อนุมัติแล้ว',
+    'menu.vanClose': 'ปิดรถแวน',
+    'vc.vansNow': 'สถานะรถวันนี้',
+    'vc.need': 'ยังไม่ปิดรถวันที่ {date}',
+    'vc.closedToday': 'ปิดรถวันนี้แล้ว',
+    'vc.openToday': 'วันนี้ {n} บิล ยังไม่ปิดรถ',
+    'vc.unblocked': 'แอดมินปลดให้ขายได้วันนี้',
+    'vc.unblock': 'ปลดบล็อกให้ขายวันนี้',
+    'vc.block': 'ยกเลิกการปลดบล็อก',
+    'vc.unblockAsk': 'ให้รถคันนี้ขายได้ถึงสิ้นวันนี้ ทั้งที่ยังปิดรถไม่เรียบร้อย? (ยังห้ามขายเกินของบนรถเหมือนเดิม)',
+    'vc.allStatus': 'ทุกสถานะ',
+    'vc.allVans': 'ทุกคัน',
+    'vc.st.SUBMITTED': 'รอบัญชียืนยัน',
+    'vc.st.CONFIRMED': 'ยืนยันแล้ว',
+    'vc.st.RETURNED': 'ส่งกลับให้นับใหม่',
+    'vc.date': 'วันที่',
+    'vc.van': 'รถ',
+    'vc.bills': 'บิล',
+    'vc.cashSys': 'เงินสดตามระบบ',
+    'vc.cashSent': 'เงินสดที่แวนนับได้',
+    'vc.diff': 'ผลต่าง',
+    'vc.transfer': 'โอน / QR',
+    'vc.stockDiff': 'ของไม่ตรง (รายการ)',
+    'vc.by': 'ส่งโดย {who} เมื่อ {at}',
+    'vc.byConfirm': 'ยืนยันโดย {who} เมื่อ {at}',
+    'vc.byReturn': 'ส่งกลับโดย {who} เมื่อ {at}',
+    'vc.changed': 'มีบิลหรือใบรับชำระถูกยกเลิกหลังส่งปิดรถ ยอดปัจจุบันคือ เงินสด {cash} · โอน {transfer}',
+    'vc.sales': 'ยอดขาย',
+    'vc.nBills': '{n} บิล',
+    'vc.over': 'เกิน {n}',
+    'vc.short': 'ขาด {n}',
+    'vc.match': 'ตรง',
+    'vc.check': 'ตรวจรับเงินและยืนยัน',
+    'vc.cashGot': 'เงินสดที่บัญชีรับจริง',
+    'vc.trOk': 'ตรวจแล้ว เงินโอน {n} บาท เข้าบัญชีครบ',
+    'vc.adjNote': 'ของไม่ตรง {n} รายการ — เมื่อยืนยัน ระบบจะออกใบปรับปรุงสต็อก (JU) ให้ตรงกับที่นับ',
+    'vc.confirm': 'ยืนยันปิดรถ',
+    'vc.return': 'ส่งกลับให้นับใหม่',
+    'vc.adjDoc': 'ใบปรับปรุงสต็อก',
+    'vc.goods': 'ของบนรถ',
+    'vc.nBad': 'ไม่ตรง {n} รายการ',
+    'vc.opening': 'ยกมา',
+    'vc.loaded': 'โหลด',
+    'vc.sold': 'ขาย',
+    'vc.returned': 'รับคืน',
+    'vc.unloaded': 'คืนคลัง',
+    'vc.adjusted': 'ปรับ',
+    'vc.must': 'ต้องมี',
+    'vc.counted': 'นับได้',
+    'vc.receipts': 'ใบรับชำระ',
+    'vc.cash': 'เงินสด',
+    'vc.billList': 'บิลขาย',
+    'vc.backList': 'กลับไปรายการปิดรถ',
+    'vc.needNote': 'เงินไม่ตรงหรือยังไม่ได้ตรวจยอดโอน ต้องใส่หมายเหตุ',
+    'vc.confirmAsk': 'รับเงินสด {n} บาท และยืนยันปิดรถ?',
+    'vc.confirmed': 'ยืนยันปิดรถแล้ว',
+    'vc.returnAsk': 'ส่งกลับให้แวนนับใหม่? รถจะกลับมาแก้ใบปิดรถได้',
+    'cr.asked': '{who} ขอยกเลิกเอกสารนี้',
+    'cr.waiting': 'คำขอยกเลิก รอตัดสิน',
+    'cr.ask': 'ขอยกเลิก',
+    'cr.yes': 'อนุมัติให้ยกเลิก',
+    'cr.no': 'ไม่อนุมัติ',
+    'cr.askConfirm': 'ส่งคำขอยกเลิก {no} ให้แอดมินอนุมัติ?',
+    'cr.yesConfirm': 'ยกเลิก {no} และคืนสต็อก? ใบรับชำระของบิลนี้ที่บัญชียังไม่ยืนยันจะถูกยกเลิกด้วย ถ้ารับเงินมาแล้วต้องคืนร้าน',
+    'cr.noConfirm': 'ไม่อนุมัติให้ยกเลิก {no}',
+    'act.CANCEL_REQ': 'ขอยกเลิก',
+    'act.CANCEL_NO': 'ไม่อนุมัติให้ยกเลิก',
+    'act.VAN_CLOSE': 'ส่งปิดรถ',
+    'act.VAN_CLOSE_OK': 'ยืนยันปิดรถ',
+    'act.VAN_CLOSE_RETURN': 'ส่งปิดรถกลับ',
+    'act.VAN_UNBLOCK': 'ปลดบล็อกรถ',
+    'ntf.CANCEL_REQ': 'ขอยกเลิก',
+    'ntf.CANCEL_NO': 'ไม่อนุมัติให้ยกเลิก',
+    'ntf.VAN_CLOSE': 'ส่งปิดรถ',
+    'ntf.VAN_CLOSE_OK': 'ยืนยันปิดรถแล้ว',
+    'ntf.VAN_CLOSE_RETURN': 'ปิดรถถูกส่งกลับ',
+    'setd.VAN_CLOSE_FROM': 'เริ่มนับการปิดรถแวนตั้งแต่วันที่ (YYYY-MM-DD)',
+    'ERR_VAN_STOCK_NEG': 'ทำไม่ได้ ของบนรถจะติดลบ: {name} ที่ {wh} มี {have} แต่ต้องเอาออก {need} {unit}',
+    'ERR_VAN_CLOSED': 'ปิดรถวันที่ {date} แล้ว ขายต่อไม่ได้',
+    'ERR_VAN_NOT_CLOSED': 'ยังไม่ได้ปิดรถวันที่ {date} ต้องปิดก่อนจึงขายได้',
+    'ERR_VC_ALREADY': 'ปิดรถวันที่ {date} ส่งไปแล้ว',
+    'ERR_VC_CHANGED': 'ยอดในระบบเพิ่งเปลี่ยน ตรวจแล้วส่งอีกครั้ง',
+    'ERR_VC_CASH': 'กรุณาใส่จำนวนเงินสด (ไม่มีใส่ 0)',
+    'ERR_VC_COUNT': 'ยังไม่ได้นับ {name}',
+    'ERR_VC_REASON': 'รายการที่ไม่ตรงต้องใส่เหตุผล',
+    'ERR_VC_CANCEL_WAIT': 'บิล {no} รอตัดสินเรื่องยกเลิก ต้องรอผลก่อนปิดรถ',
+    'ERR_VC_STATUS': 'รายการนี้ถูกดำเนินการไปแล้ว',
+    'ERR_VC_NOT_LAST': 'ส่งกลับได้เฉพาะใบปิดรถล่าสุดของรถคันนี้',
+    'ERR_CANCEL_PAID': 'บัญชียืนยันรับชำระ {no} แล้ว ต้องยกเลิกใบรับชำระก่อน',
+    'ERR_CANCEL_CHILD': 'มีเอกสาร {no} ต่อจากใบนี้ ต้องยกเลิกใบนั้นก่อน',
+    'ERR_RT_NEED_INV': 'ใบรับคืนของเซลล์ต้องอ้างอิงบิลขายของร้านนี้ 1 ใบ',
+    'ERR_RT_OVER': '{name} คืนได้อีกไม่เกิน {max} {unit}',
   },
 
   en: {
@@ -1327,6 +1418,97 @@ window.I18N = {
     'ERR_VAN_PAY_KIND': 'Van sales can collect cash / transfer / QR only', 'ERR_COLLECT_FIRST': 'Collect bill {no} ({name}) before the next sale',
     'ERR_STOCK_SHORT': 'Not enough stock: {code} {name} at {wh} has {have}, needs {need} {unit}',
     'WARN_STOCK_SHORT': 'Stock warning: {name} at {wh} has {have} but uses {need} {unit}', 'ERR_PICK_NONE': 'Select approved sales orders',
+    'menu.vanClose': 'Van closing',
+    'vc.vansNow': 'Vans today',
+    'vc.need': 'Not closed for {date}',
+    'vc.closedToday': 'Closed today',
+    'vc.openToday': '{n} bills today, not closed yet',
+    'vc.unblocked': 'Unblocked for today',
+    'vc.unblock': 'Allow selling today',
+    'vc.block': 'Block again',
+    'vc.unblockAsk': 'Let this van sell until the end of today although closing is not in order? (It still cannot sell more than it carries.)',
+    'vc.allStatus': 'All statuses',
+    'vc.allVans': 'All vans',
+    'vc.st.SUBMITTED': 'Awaiting accounting',
+    'vc.st.CONFIRMED': 'Confirmed',
+    'vc.st.RETURNED': 'Sent back for recount',
+    'vc.date': 'Date',
+    'vc.van': 'Van',
+    'vc.bills': 'Bills',
+    'vc.cashSys': 'Cash per system',
+    'vc.cashSent': 'Cash counted by the van',
+    'vc.diff': 'Difference',
+    'vc.transfer': 'Transfer / QR',
+    'vc.stockDiff': 'Goods off (items)',
+    'vc.by': 'Sent by {who} at {at}',
+    'vc.byConfirm': 'Confirmed by {who} at {at}',
+    'vc.byReturn': 'Sent back by {who} at {at}',
+    'vc.changed': 'A bill or receipt was cancelled after closing. Now: cash {cash}, transfer {transfer}',
+    'vc.sales': 'Sales',
+    'vc.nBills': '{n} bills',
+    'vc.over': 'Over by {n}',
+    'vc.short': 'Short by {n}',
+    'vc.match': 'Matches',
+    'vc.check': 'Check the money and confirm',
+    'vc.cashGot': 'Cash actually received',
+    'vc.trOk': 'Checked: transfers of {n} THB arrived in full',
+    'vc.adjNote': '{n} items off — confirming creates a stock adjustment (JU) to match the count',
+    'vc.confirm': 'Confirm closing',
+    'vc.return': 'Send back for recount',
+    'vc.adjDoc': 'Stock adjustment',
+    'vc.goods': 'Goods on the van',
+    'vc.nBad': '{n} items off',
+    'vc.opening': 'Opening',
+    'vc.loaded': 'Loaded',
+    'vc.sold': 'Sold',
+    'vc.returned': 'Returned',
+    'vc.unloaded': 'Unloaded',
+    'vc.adjusted': 'Adjusted',
+    'vc.must': 'Expected',
+    'vc.counted': 'Counted',
+    'vc.receipts': 'Receipts',
+    'vc.cash': 'Cash',
+    'vc.billList': 'Bills',
+    'vc.backList': 'Back to the list',
+    'vc.needNote': 'Cash differs or transfers not checked: add a note',
+    'vc.confirmAsk': 'Receive {n} THB in cash and confirm?',
+    'vc.confirmed': 'Closing confirmed',
+    'vc.returnAsk': 'Send back for a recount? The van can then submit again',
+    'cr.asked': '{who} asks to cancel this document',
+    'cr.waiting': 'Cancel requests',
+    'cr.ask': 'Ask to cancel',
+    'cr.yes': 'Approve cancelling',
+    'cr.no': 'Decline',
+    'cr.askConfirm': 'Ask the office to cancel {no}?',
+    'cr.yesConfirm': 'Cancel {no} and put the goods back? Its unconfirmed receipt is cancelled too; money already taken must be returned to the shop',
+    'cr.noConfirm': 'Decline cancelling {no}',
+    'act.CANCEL_REQ': 'Asked to cancel',
+    'act.CANCEL_NO': 'Cancel declined',
+    'act.VAN_CLOSE': 'Van closing sent',
+    'act.VAN_CLOSE_OK': 'Van closing confirmed',
+    'act.VAN_CLOSE_RETURN': 'Van closing sent back',
+    'act.VAN_UNBLOCK': 'Van unblocked',
+    'ntf.CANCEL_REQ': 'Cancel request',
+    'ntf.CANCEL_NO': 'Cancel declined',
+    'ntf.VAN_CLOSE': 'Van closing sent',
+    'ntf.VAN_CLOSE_OK': 'Van closing confirmed',
+    'ntf.VAN_CLOSE_RETURN': 'Van closing sent back',
+    'setd.VAN_CLOSE_FROM': 'Van closing counts from this date (YYYY-MM-DD)',
+    'ERR_VAN_STOCK_NEG': 'Not possible, van stock would go below zero: {name} at {wh} has {have}, needs {need} {unit}',
+    'ERR_VAN_CLOSED': 'The van is closed for {date}; no more sales',
+    'ERR_VAN_NOT_CLOSED': 'The van is not closed for {date}; close it before selling',
+    'ERR_VC_ALREADY': 'Closing for {date} was already sent',
+    'ERR_VC_CHANGED': 'The figures just changed; check and send again',
+    'ERR_VC_CASH': 'Enter the cash amount (0 if none)',
+    'ERR_VC_COUNT': '{name} has not been counted',
+    'ERR_VC_REASON': 'Differences need a reason',
+    'ERR_VC_CANCEL_WAIT': 'Bill {no} has a cancel request waiting',
+    'ERR_VC_STATUS': 'This was already handled',
+    'ERR_VC_NOT_LAST': 'Only the latest closing of a van can be sent back',
+    'ERR_CANCEL_PAID': 'Receipt {no} is confirmed; cancel it first',
+    'ERR_CANCEL_CHILD': 'Document {no} follows this one; cancel it first',
+    'ERR_RT_NEED_INV': 'A seller return must refer to one bill of this shop',
+    'ERR_RT_OVER': '{name}: at most {max} {unit} can still be returned',
   }
 };
 </script>
@@ -1870,6 +2052,7 @@ window.I18N = {
     { group: 'home', items: [
       { id: 'dashboard', icon: 'home', label: 'menu.dashboard', show: function () { return can('dashboard.view'); } },
       { id: 'tracking', icon: 'pin', label: 'menu.tracking', show: function () { return can('track.view'); } },
+      { id: 'vanClose', icon: 'check', label: 'menu.vanClose', show: function () { return can('van.viewAll') || can('van.confirmClose'); }, badge: 'vanClose' },
       { id: 'targets', icon: 'chart', label: 'menu.targets', show: function () { return can('target.manage'); } },
       { id: 'routes', icon: 'truck', label: 'menu.routes', show: function () { return can('route.manage'); } },
       { id: 'quickSale', icon: 'store', label: 'menu.quickSale', show: function () { return role() === 'VAN' && can('doc.INV.create'); } },
@@ -2103,12 +2286,14 @@ window.I18N = {
   function refreshBadges() {
     if (!S.boot || !isApprover()) return;
     run('apiMyApprovals', [S.token]).then(function (r) {
-      var n = r.pending.length + r.review.length + r.customers.length;
+      var n = r.pending.length + r.review.length + r.customers.length + (r.cancels || []).length + (r.vanClosings || 0);
       $$('[data-badge=approvals]').forEach(function (b) { b.textContent = n; b.classList.toggle('hidden', !n); });
       // ตัวเลขรออนุมัติ/รอตรวจ ที่เมนูของแต่ละเอกสาร และเมนูลูกค้า
       var per = {};
       r.pending.forEach(function (d) { per[d.DocType] = (per[d.DocType] || 0) + 1; });
       r.review.forEach(function (d) { per[d.DocType] = (per[d.DocType] || 0) + 1; });
+      (r.cancels || []).forEach(function (d) { per[d.DocType] = (per[d.DocType] || 0) + 1; });
+      $$('[data-badge=vanClose]').forEach(function (b) { b.textContent = r.vanClosings || 0; b.classList.toggle('hidden', !r.vanClosings); });
       $$('[data-badge-doc]').forEach(function (b) { var k = per[b.getAttribute('data-badge-doc')] || 0; b.textContent = k; b.classList.toggle('hidden', !k); });
       $$('[data-badge=custAppr]').forEach(function (b) { var k = r.customers.length; b.textContent = k; b.classList.toggle('hidden', !k); });
     }).catch(function () { /* ไม่เป็นไร */ });
@@ -2173,6 +2358,7 @@ window.I18N = {
           var p = el.getAttribute('data-ref').split('|');
           m.close();
           if (p[0] === 'DOC' && p[1]) go('doc', { id: p[1] });
+          else if (p[0] === 'VC' && (can('van.viewAll') || can('van.confirmClose'))) go('vanClose', { id: p[1] });
           else if (p[0] === 'CUSTOMER') go('customers', {});
         };
       });
@@ -2708,8 +2894,9 @@ window.I18N = {
             ], st.lowStock) + '</div>';
           }
           if (st.vansNotClosed && st.vansNotClosed.length) {
-            html += '<div class="card"><div class="card-title"><h3>' + t('dash.vansNotClosed') + '</h3></div>' + st.vansNotClosed.map(function (v) {
-              return '<div class="alert warn">' + esc(v.name) + ' — ' + t('dash.lastClosed') + ' ' + esc(U.dateFmt(v.lastClosed)) + '</div>';
+            setTimeout(function () { var vb = $('#dashVc'); if (vb) vb.onclick = function () { go('vanClose', {}); }; }, 0);
+            html += '<div class="card"><div class="card-title"><h3>' + t('dash.vansNotClosed') + '</h3><button class="btn btn-sm" id="dashVc" type="button">' + t('menu.vanClose') + '</button></div>' + st.vansNotClosed.map(function (v) {
+              return '<div class="alert warn">' + esc(v.name) + (v.lastClosed ? ' — ' + t('dash.lastClosed') + ' ' + esc(U.dateFmt(v.lastClosed)) : '') + '</div>';
             }).join('') + '</div>';
           }
           if (st.stockValue !== null && st.stockValue !== undefined) {
@@ -3055,6 +3242,7 @@ window.I18N = {
         if (a.print) acts += btn('printA4', t('doc.printA4'), '', 'print') + (d.DocType === 'INV' ? btn('printReceipt', t(Number(d.ReceiptPrints) > 0 ? 'doc.reprintReceipt' : 'doc.printReceipt'), '', 'print') : '') +
           btn('pdf', 'PDF', '', 'download');
         if (a.closeSo) acts += btn('closeSo', t('doc.closeSo'), 'btn-warn');
+        if (a.cancelRequest) acts += btn('crAsk', t('cr.ask'), 'btn-danger');
         if (a.cancel) acts += btn('cancel', t('doc.cancel'), 'btn-danger');
         if (a.delete) acts += btn('delete', t('delete'), 'btn-danger', 'trash');
 
@@ -3065,6 +3253,8 @@ window.I18N = {
           '<span class="muted small">v' + esc(d.CurrentVersion) + '</span></div>';
         if (r.currentApprover) html += '<div class="alert info">' + t('doc.waitingFor', { who: r.currentApprover }) + '</div>';
         if (d.Reason && ['REJECTED', 'RETURNED', 'CANCELLED'].indexOf(d.Status) >= 0) html += '<div class="alert err">' + t('f.Reason') + ': ' + esc(d.Reason) + '</div>';
+        if (d.CancelReqStatus === 'PENDING' && d.Status !== 'CANCELLED') html += '<div class="alert warn"><b>' + esc(t('cr.asked', { who: r.cancelReqBy || '' })) + '</b><br>' + t('f.Reason') + ': ' + esc(d.CancelReqReason) +
+          (a.cancelDecide ? '<div class="btn-row" style="margin-top:8px"><button class="btn btn-sm btn-danger" data-act="crYes" type="button">' + t('cr.yes') + '</button><button class="btn btn-sm" data-act="crNo" type="button">' + t('cr.no') + '</button></div>' : '') + '</div>';
         if (acts) html += '<div class="action-bar">' + acts + '</div>';
         html += '<div class="card"><div class="kv">' +
           kv(t('f.DocType'), esc(U.docTypeName(d.DocType))) + kv(t('ed.dateTime'), esc(dateTime(d.DocDate, d.DocTime))) +
@@ -3179,6 +3369,21 @@ window.I18N = {
       cancel: function () {
         U.confirmBox(t('doc.confirmCancel', { no: d.DocNo }), { reason: true, danger: true, okText: t('doc.cancel') }).then(function (why) {
           if (why) call('apiDocCancel', d.DocId, why).then(after()).catch(noop);
+        });
+      },
+      crAsk: function () {
+        U.confirmBox(t('cr.askConfirm', { no: d.DocNo }), { reason: true, okText: t('cr.ask') }).then(function (why) {
+          if (why) call('apiCancelRequest', d.DocId, why).then(after()).catch(noop);
+        });
+      },
+      crYes: function () {
+        U.confirmBox(t('cr.yesConfirm', { no: d.DocNo }), { danger: true, okText: t('cr.yes') }).then(function (ok) {
+          if (ok) call('apiCancelDecide', d.DocId, true, '').then(after()).catch(noop);
+        });
+      },
+      crNo: function () {
+        U.confirmBox(t('cr.noConfirm', { no: d.DocNo }), { reason: true, okText: t('cr.no') }).then(function (why) {
+          if (why) call('apiCancelDecide', d.DocId, false, why).then(after()).catch(noop);
         });
       },
       'delete': function () {
@@ -6697,6 +6902,8 @@ window.I18N = {
       if (kind === 'doc') {
         var pend = r.pending.filter(function (x) { return x.DocType === docType; });
         var rev = docType === 'INV' && U.can('doc.review') ? r.review : [];
+        var can0 = (r.cancels || []).filter(function (x) { return x.DocType === docType; });
+        if (can0.length) html += '<div class="appr-h">' + icon('x') + t('cr.waiting') + ' <span class="badge REJECTED">' + can0.length + '</span></div><div class="list">' + can0.map(row).join('') + '</div>';
         if (pend.length) html += '<div class="appr-h">' + icon('check') + t('appr.pending') + ' <span class="badge PENDING">' + pend.length + '</span></div><div class="list">' + pend.map(row).join('') + '</div>';
         if (rev.length) html += '<div class="appr-h">' + icon('truck') + t('appr.review') + ' <span class="badge PENDING">' + rev.length + '</span>' +
           '<button class="btn btn-sm btn-ok" data-okall type="button">' + icon('check') + t('appr.okAll') + '</button></div><div class="list">' + rev.map(row).join('') + '</div>';
@@ -7086,6 +7293,95 @@ window.I18N = {
       return loadRep(st.repId);
     }
   };
+  // ============================================================ ปิดรถแวน (บัญชีตรวจเงินและของ แล้วยืนยัน)
+  /** จำนวนหน่วยฐาน → "2 หีบ + 3 ถุง" */
+  function vcQty(x, n) {
+    var a = Math.abs(n), c = x.caseQty > 1 ? Math.floor(a / x.caseQty + 1e-9) : 0, b = Math.round((a - c * x.caseQty) * 1000) / 1000, o = [];
+    if (c) o.push(c + ' ' + x.caseUnit);
+    if (b || !c) o.push(b + ' ' + x.unit);
+    return (n < 0 ? '-' : '') + (c && b && n < 0 ? '(' + o.join(' + ') + ')' : o.join(' + '));
+  }
+  function vcBadge(s) { return '<span class="badge ' + ({ SUBMITTED: 'PENDING', CONFIRMED: 'APPROVED', RETURNED: 'RETURNED' }[s] || '') + '">' + esc(t('vc.st.' + s)) + '</span>'; }
+  R.vanClose = {
+    title: function () { return t('menu.vanClose'); },
+    render: function (el, p) { return p && p.id ? vcDetail(el, p.id) : vcList(el); }
+  };
+  function vcList(el) {
+    var st = { status: '', warehouseId: '' };
+    var load = function () {
+      return call('apiVanCloseList', st).then(function (r) {
+        el.innerHTML = '<div class="card"><div class="card-title"><h3>' + t('vc.vansNow') + '</h3></div><div class="list">' + (r.vans.map(function (v) {
+          var b = v.needClose ? '<span class="badge REJECTED">' + esc(t('vc.need', { date: U.dateFmt(v.needClose) })) + '</span>' : v.closedToday ? '<span class="badge APPROVED">' + t('vc.closedToday') + '</span>' : '<span class="badge">' + esc(t('vc.openToday', { n: v.openBills })) + '</span>';
+          return '<div class="list-item" style="cursor:default"><div class="main-col"><div class="title">' + esc(v.name) + '</div><div class="meta">' + b + (v.unblockUntil ? ' <span class="badge PENDING">' + t('vc.unblocked') + '</span>' : '') + '</div></div>' +
+            (r.canUnblock && (v.unblockUntil || v.needClose || v.closedToday) ? '<button class="btn btn-sm" data-ub="' + esc(v.id) + '|' + (v.unblockUntil ? '' : '1') + '" type="button">' + t(v.unblockUntil ? 'vc.block' : 'vc.unblock') + '</button>' : '') + '</div>';
+        }).join('') || '<div class="empty">' + t('noData') + '</div>') + '</div></div>' +
+          '<div class="card"><div class="row" style="gap:10px;flex-wrap:wrap">' + U.selectH('vst', [{ v: '', l: t('vc.allStatus') }].concat(['SUBMITTED', 'CONFIRMED', 'RETURNED'].map(function (s) { return { v: s, l: t('vc.st.' + s) }; })), st.status, 'id="vst" style="width:auto;margin-right:8px"') +
+          U.selectH('vwh', [{ v: '', l: t('vc.allVans') }].concat(r.vans.map(function (v) { return { v: v.id, l: v.name }; })), st.warehouseId, 'id="vwh" style="width:auto"') + '</div><div class="gap"></div>' +
+          U.table([
+            { key: 'CloseDate', label: t('vc.date'), type: 'date' }, { key: 'VanName', label: t('vc.van') }, { key: 'Status', label: t('f.Status'), fmt: function (x) { return vcBadge(x.Status); } },
+            { key: 'BillCount', label: t('vc.bills'), type: 'num' }, { key: 'CashSales', label: t('vc.cashSys'), type: 'money' }, { key: 'CashSubmitted', label: t('vc.cashSent'), type: 'money' },
+            { key: 'CashDiff', label: t('vc.diff'), type: 'money', fmt: function (x) { return x.CashDiff ? '<b style="color:var(--danger)">' + money(x.CashDiff) + '</b>' : '-'; } },
+            { key: 'TransferSales', label: t('vc.transfer'), type: 'money' }, { key: 'StockDiffs', label: t('vc.stockDiff'), type: 'num', fmt: function (x) { return x.StockDiffs ? '<b style="color:var(--danger)">' + x.StockDiffs + '</b>' : '-'; } }
+          ], r.items, { onRow: function (x) { go('vanClose', { id: x.ClosingId }); } }) + '</div>';
+        $('#vst').onchange = function () { st.status = this.value; load(); };
+        $('#vwh').onchange = function () { st.warehouseId = this.value; load(); };
+        $$('[data-ub]', el).forEach(function (b) {
+          b.onclick = function () {
+            var a = b.getAttribute('data-ub').split('|');
+            if (!a[1]) { call('apiVanUnblock', a[0], false, '').then(load).catch(function () {}); return; }
+            U.confirmBox(t('vc.unblockAsk'), { reason: true, okText: t('vc.unblock') }).then(function (why) { if (why) call('apiVanUnblock', a[0], true, why).then(function () { U.toast(t('saved'), 'ok'); load(); }).catch(function () {}); });
+          };
+        });
+      });
+    };
+    return load();
+  }
+  function vcDetail(el, id) {
+    return call('apiVanCloseGet', id).then(function (g) {
+      var h = g.head, kpi = function (l, v, s, c) { return '<div class="kpi ' + (c || '') + '"><div class="label">' + esc(l) + '</div><div class="value">' + v + '</div><div class="sub">' + esc(s || '') + '</div></div>'; };
+      var bad = g.items.filter(function (x) { return x.Diff; }), red = function (s) { return '<b style="color:var(--danger)">' + s + '</b>'; };
+      el.innerHTML = '<div class="doc-head"><span class="no">' + esc(h.VanName) + ' · ' + esc(U.dateFmt(h.CloseDate)) + '</span>' + vcBadge(h.Status) + '<span class="muted small">' + esc(h.ClosingId) + '</span></div>' +
+        '<div class="muted small" style="margin-bottom:10px">' + esc(t('vc.by', { who: h.SubmittedByName, at: U.dateFmt(h.SubmittedAt) })) + (h.ConfirmedByName ? ' · ' + esc(t(h.Status === 'RETURNED' ? 'vc.byReturn' : 'vc.byConfirm', { who: h.ConfirmedByName, at: U.dateFmt(h.ConfirmedAt) })) : '') + '</div>' +
+        (h.ConfirmNote ? '<div class="alert info">' + esc(h.ConfirmNote) + '</div>' : '') +
+        (g.changed ? '<div class="alert err">' + esc(t('vc.changed', { cash: money(g.changed.cash), transfer: money(g.changed.transfer) })) + '</div>' : '') +
+        '<div class="grid grid-4 stack">' + kpi(t('vc.sales'), money(h.TotalSales), t('vc.nBills', { n: h.BillCount })) + kpi(t('vc.cashSys'), money(h.CashSales)) +
+        kpi(t('vc.cashSent'), money(h.CashSubmitted), h.CashDiff ? t(h.CashDiff > 0 ? 'vc.over' : 'vc.short', { n: money(Math.abs(h.CashDiff)) }) + (h.CashNote ? ' · ' + h.CashNote : '') : t('vc.match'), h.CashDiff ? 'danger' : '') + kpi(t('vc.transfer'), money(h.TransferSales)) + '</div><div class="gap"></div>' +
+        (h.Note ? '<div class="alert info">' + t('f.Note') + ': ' + esc(h.Note) + '</div>' : '') +
+        (g.actions.confirm ? '<div class="card"><div class="card-title"><h3>' + t('vc.check') + '</h3></div><div class="grid grid-2">' + U.field(t('vc.cashGot'), '<input class="input num" id="vcCash" inputmode="decimal" value="' + h.CashSubmitted + '">', true) + U.field(t('f.Note'), '<input class="input" id="vcNote">') + '</div>' +
+          (h.TransferSales ? '<label class="vd" style="display:block;margin:6px 0 12px"><input type="checkbox" id="vcTr"> ' + esc(t('vc.trOk', { n: money(h.TransferSales) })) + '</label>' : '') +
+          (bad.length ? '<div class="alert warn">' + esc(t('vc.adjNote', { n: bad.length })) + '</div>' : '') +
+          '<div class="btn-row"><button class="btn btn-ok" id="vcOk" type="button">' + icon('check') + t('vc.confirm') + '</button><button class="btn btn-warn" id="vcBack" type="button">' + t('vc.return') + '</button></div></div>' : '') +
+        (h.AdjDocId ? '<div class="card">' + t('vc.adjDoc') + ' <a class="chip" data-doc="' + esc(h.AdjDocId) + '">' + esc(h.AdjDocNo) + '</a></div>' : '') +
+        '<div class="card"><div class="card-title"><h3>' + t('vc.goods') + '</h3>' + (bad.length ? '<span class="badge REJECTED">' + esc(t('vc.nBad', { n: bad.length })) + '</span>' : '<span class="badge APPROVED">' + t('vc.match') + '</span>') + '</div>' + U.table([
+          { key: 'name', label: t('f.Product'), fmt: function (x) { return '<b>' + esc(x.name) + '</b><div class="muted small">' + esc(x.code) + '</div>'; } }
+        ].concat([['Opening', 'vc.opening'], ['Loaded', 'vc.loaded'], ['Sold', 'vc.sold'], ['Returned', 'vc.returned'], ['Unloaded', 'vc.unloaded'], ['Adjusted', 'vc.adjusted'], ['SystemQty', 'vc.must'], ['CountedQty', 'vc.counted']].filter(function (c) {
+          return ['SystemQty', 'CountedQty', 'Sold', 'Loaded', 'Opening'].indexOf(c[0]) >= 0 || g.items.some(function (x) { return x[c[0]]; });
+        }).map(function (c) { return { key: c[0], label: t(c[1]), type: 'qty', fmt: function (x) { return x[c[0]] || c[0] === 'CountedQty' || c[0] === 'SystemQty' ? esc(vcQty(x, x[c[0]])) : '-'; } }; })).concat([
+          { key: 'Diff', label: t('vc.diff'), type: 'qty', fmt: function (x) { return x.Diff ? red((x.Diff > 0 ? '+' : '') + esc(vcQty(x, x.Diff))) + (x.reason ? '<div class="muted small">' + esc(x.reason) + '</div>' : '') : t('vc.match'); } }
+        ]), bad.concat(g.items.filter(function (x) { return !x.Diff; }))) + '</div>' +
+        '<div class="grid grid-2 stack"><div class="card"><div class="card-title"><h3>' + t('vc.receipts') + '</h3></div>' + U.table([
+          { key: 'DocNo', label: t('f.DocNo') }, { key: 'PartyName', label: t('f.Party') }, { key: 'cash', label: t('vc.cash'), type: 'money', fmt: function (x) { return x.cash ? money(x.cash) : '-'; } },
+          { key: 'transfer', label: t('vc.transfer'), type: 'money', fmt: function (x) { return x.transfer ? money(x.transfer) + (x.payer || x.refNo ? '<div class="muted small">' + esc([x.payer, x.refNo].filter(Boolean).join(' · ')) + '</div>' : '') : '-'; } }
+        ], g.receipts, { onRow: function (x) { go('doc', { id: x.DocId }); } }) + '</div><div class="card"><div class="card-title"><h3>' + t('vc.billList') + '</h3></div>' + U.table([
+          { key: 'DocNo', label: t('f.DocNo') }, { key: 'PartyName', label: t('f.Party') }, { key: 'NetTotal', label: t('f.NetTotal'), type: 'money' }
+        ], g.bills, { onRow: function (x) { go('doc', { id: x.DocId }); } }) + '</div></div>' +
+        '<button class="btn" id="vcAll" type="button">' + t('vc.backList') + '</button>';
+      $('#vcAll').onclick = function () { go('vanClose', {}); };
+      $$('[data-doc]', el).forEach(function (a) { a.onclick = function () { go('doc', { id: a.getAttribute('data-doc') }); }; });
+      if ($('#vcOk')) $('#vcOk').onclick = function () {
+        var v = $('#vcCash').value.replace(/,/g, '').trim(), note = $('#vcNote').value.trim(), tr = $('#vcTr') ? $('#vcTr').checked : true;
+        if (v === '' || !isFinite(Number(v))) { U.toast(t('ERR_VC_CASH'), 'err'); return; }
+        if ((Math.abs(Number(v) - h.CashSubmitted) > 0.004 || !tr) && !note) { U.toast(t('vc.needNote'), 'err'); $('#vcNote').focus(); return; }
+        U.confirmBox(t('vc.confirmAsk', { n: money(v) }) + (bad.length ? ' ' + t('vc.adjNote', { n: bad.length }) : ''), { okText: t('vc.confirm') }).then(function (y) {
+          if (y) call('apiVanCloseConfirm', id, { cash: Number(v), transferOk: tr, note: note }).then(function (r) { U.toast(t('vc.confirmed') + (r.AdjDocNo ? ' · ' + r.AdjDocNo : ''), 'ok'); U.refreshBadges(); U.refresh(); }).catch(function () {});
+        });
+      };
+      if ($('#vcBack')) $('#vcBack').onclick = function () {
+        U.confirmBox(t('vc.returnAsk'), { reason: true, okText: t('vc.return') }).then(function (why) { if (why) call('apiVanCloseReturn', id, why).then(function () { U.toast(t('saved'), 'ok'); U.refreshBadges(); U.refresh(); }).catch(function () {}); });
+      };
+    });
+  }
+
 })(window.__U);
 </script>
 
