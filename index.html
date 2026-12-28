@@ -1078,6 +1078,7 @@ window.I18N = {
     'ntf.VAN_CLOSE_OK': 'ยืนยันปิดรถแล้ว',
     'ntf.VAN_CLOSE_RETURN': 'ปิดรถถูกส่งกลับ',
     'setd.VAN_CLOSE_FROM': 'เริ่มนับการปิดรถแวนตั้งแต่วันที่ (YYYY-MM-DD)',
+    'ERR_FREE_CODE': 'สินค้า {code} เป็นสินค้าดี ใช้แถมไม่ได้ ให้เลือกรหัสของแถมที่ขึ้นต้นด้วย F แทน',
     'ERR_VAN_STOCK_NEG': 'ทำไม่ได้ ของบนรถจะติดลบ: {name} ที่ {wh} มี {have} แต่ต้องเอาออก {need} {unit}',
     'ERR_VAN_CLOSED': 'ปิดรถวันที่ {date} แล้ว ขายต่อไม่ได้',
     'ERR_VAN_NOT_CLOSED': 'ยังไม่ได้ปิดรถวันที่ {date} ต้องปิดก่อนจึงขายได้',
@@ -1494,6 +1495,7 @@ window.I18N = {
     'ntf.VAN_CLOSE_OK': 'Van closing confirmed',
     'ntf.VAN_CLOSE_RETURN': 'Van closing sent back',
     'setd.VAN_CLOSE_FROM': 'Van closing counts from this date (YYYY-MM-DD)',
+    'ERR_FREE_CODE': '{code} is a normal product and cannot be given free. Use its free-goods code (starts with F).',
     'ERR_VAN_STOCK_NEG': 'Not possible, van stock would go below zero: {name} at {wh} has {have}, needs {need} {unit}',
     'ERR_VAN_CLOSED': 'The van is closed for {date}; no more sales',
     'ERR_VAN_NOT_CLOSED': 'The van is not closed for {date}; close it before selling',
@@ -4312,7 +4314,7 @@ window.I18N = {
         }
         if (isSale) {
           tr += cell(t('ed.promoDisc'), '<span data-pdisc></span>', 'num') +
-            cell(t('ed.freeGoods'), p.IsPremium || fromSo ? (l.IsFree ? '✓' : '') : '<input type="checkbox" data-f="IsFree"' + (l.IsFree ? ' checked' : '') + '>', 'c') +
+            cell(t('ed.freeGoods'), p.IsPremium || l.IsFree ? '✓' : '', 'c') +
             cell(t('ed.premium'), p.IsPremium ? '✓' : '', 'c');
         }
         if (type === 'RT') tr += cell(t('f.ItemCondition'), U.selectH('c', [{ v: 'GOOD', l: t('cond.GOOD') }, { v: 'DAMAGED', l: t('cond.DAMAGED') }], l.ItemCondition, 'data-f="ItemCondition" class="input sm"'));
