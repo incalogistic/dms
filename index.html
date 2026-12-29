@@ -1084,7 +1084,8 @@ window.I18N = {
     'ERR_VAN_NOT_CLOSED': 'ยังไม่ได้ปิดรถวันที่ {date} ต้องปิดก่อนจึงขายได้',
     'ERR_VC_ALREADY': 'ปิดรถวันที่ {date} ส่งไปแล้ว',
     'ERR_VC_CHANGED': 'ยอดในระบบเพิ่งเปลี่ยน ตรวจแล้วส่งอีกครั้ง',
-    'ERR_VC_CASH': 'กรุณาใส่จำนวนเงิน (ไม่มีใส่ 0)', 'ERR_VAN_DEVICE': 'รถคันนี้ออกบิลจากมือถืออีกเครื่องอยู่',
+    'ERR_VC_CASH': 'กรุณาใส่จำนวนเงิน (ไม่มีใส่ 0)', 'ERR_VAN_DEVICE': 'รถคันนี้ออกบิลจากมือถืออีกเครื่องอยู่', 'ERR_VAN_NO_WAIT': 'บิลแวนยังไม่ได้เลข: รอมือถือของ {van} ตอบก่อน (ติดต่อล่าสุด {seen}) ให้เซลล์เปิดแอปและมีสัญญาณ แล้วกดใหม่อีกครั้ง',
+    'vno.title': 'กำลังขอเลขบิลจากมือถือเซลล์', 'vno.msg': 'รอมือถือของ {van} ตอบ (ติดต่อล่าสุด {seen})', 'vno.hint': 'ให้เซลล์เปิดแอปค้างไว้และมีสัญญาณ ปกติใช้เวลาไม่เกินครึ่งนาที เลขจะได้เรียงต่อจากเซลล์และไม่ซ้ำ', 'vno.draft': 'ปิดหน้านี้ได้ ข้อมูลยังอยู่ แล้วค่อยกดออกบิลใหม่ภายหลัง', 'vno.later': 'ไว้ทีหลัง', 'vno.free': 'มือถือเสีย/หาย', 'vno.freeAsk': 'เลิกรอมือถือเครื่องเดิมของ {van} และออกเลขถัดไปเลย? ใช้เฉพาะเมื่อเครื่องเสียหรือหาย ถ้าเครื่องเดิมมีบิลที่ยังไม่ได้ส่ง เลขอาจซ้ำกับกระดาษที่ร้านถืออยู่',
     'ERR_VC_COUNT': 'ยังไม่ได้นับ {name}',
     'ERR_VC_REASON': 'รายการที่ไม่ตรงต้องใส่เหตุผล',
     'ERR_VC_CANCEL_WAIT': 'บิล {no} รอตัดสินเรื่องยกเลิก ต้องรอผลก่อนปิดรถ',
@@ -1501,7 +1502,8 @@ window.I18N = {
     'ERR_VAN_NOT_CLOSED': 'The van is not closed for {date}; close it before selling',
     'ERR_VC_ALREADY': 'Closing for {date} was already sent',
     'ERR_VC_CHANGED': 'The figures just changed; check and send again',
-    'ERR_VC_CASH': 'Enter the amount (0 if none)', 'ERR_VAN_DEVICE': 'This van issues bills from another phone',
+    'ERR_VC_CASH': 'Enter the amount (0 if none)', 'ERR_VAN_DEVICE': 'This van issues bills from another phone', 'ERR_VAN_NO_WAIT': 'No bill number yet: waiting for the phone of {van} (last contact {seen}). Ask the seller to open the app with signal, then try again',
+    'vno.title': 'Getting the bill number from the seller phone', 'vno.msg': 'Waiting for the phone of {van} (last contact {seen})', 'vno.hint': 'The seller must keep the app open with signal. It normally takes under half a minute. Numbers stay in order and are never used twice', 'vno.draft': 'You can close this window. Nothing is lost; issue the bill again later', 'vno.later': 'Later', 'vno.free': 'Phone broken / lost', 'vno.freeAsk': 'Stop waiting for the old phone of {van} and take the next number now? Only when the phone is broken or lost. If it still holds unsent bills, a number could repeat on paper a shop already has',
     'ERR_VC_COUNT': '{name} has not been counted',
     'ERR_VC_REASON': 'Differences need a reason',
     'ERR_VC_CANCEL_WAIT': 'Bill {no} has a cancel request waiting',
@@ -2813,7 +2815,7 @@ window.I18N = {
   var U = {
     S: S, t: t, L: L, esc: esc, $: $, $$: $$, num: num, r2: r2, rn: rn, money: money, qtyFmt: qtyFmt, today: today, addDays: addDays,
     dateFmt: dateFmt, can: can, role: role, debounce: debounce, uid: uid, icon: icon, toast: toast, modal: modal, confirmBox: confirmBox,
-    call: call, quiet: quiet, errText: errText, go: go, goBack: goBack, refresh: refresh, ROUTES: ROUTES, table: table, fmtCell: fmtCell,
+    call: call, callQuiet: function (fn, args) { return run(fn, [S.token].concat(args), true); }, quiet: quiet, errText: errText, go: go, goBack: goBack, refresh: refresh, ROUTES: ROUTES, table: table, fmtCell: fmtCell,
     pager: pager, field: field, inputH: inputH, selectH: selectH, formData: formData, readFileB64: readFileB64, downloadB64: downloadB64,
     downloadCsv: downloadCsv, downloadXlsx: downloadXlsx, parseCsv: parseCsv, pickFile: pickFile, printHtml: printHtml, chart: chart, PALETTE: PALETTE,
     loadCatalog: loadCatalog, loadParties: loadParties, whName: whName, docTypeName: docTypeName, repName: repName,
@@ -3342,6 +3344,42 @@ window.I18N = {
       (d.VatType !== 'NONE' ? row('VAT ' + rn(d.VatRate, 2) + '%', d.VatAmount) : '') + row(t('f.NetTotal'), d.NetTotal, 'grand') + '</div>';
   }
 
+  /** ออกบิลที่อาจต้องรอเลขจากมือถือของรถ: เรียกซ้ำเงียบ ๆ จนได้เลข หรือแอดมินกดไว้ทีหลัง  wait = รู้อยู่แล้วว่าต้องรอ */
+  function vanNoCall(fn, args, wait) {
+    return new Promise(function (resolve, reject) {
+      var m = null, over = false, timer = null;
+      var stop = function (f, v) { if (over) return; over = true; clearTimeout(timer); if (m) m.close(); f(v); };
+      var show = function (p) {
+        if (!m) {
+          var may = ['ADMIN', 'SUPPORT'].indexOf(U.role()) >= 0;
+          m = modal({ title: t('vno.title'), sticky: true, body: '<p><b id="vnoMsg"></b></p><p>' + esc(t('vno.hint')) + '</p><p class="muted small">' + esc(t('vno.draft')) + '</p>',
+            foot: (may ? '<button class="btn" data-free type="button">' + esc(t('vno.free')) + '</button>' : '') + '<button class="btn btn-primary" data-later type="button">' + esc(t('vno.later')) + '</button>',
+            onClose: function () { stop(reject, { code: 'VNO_LATER' }); } });
+          $('[data-later]', m.el).onclick = function () { m.close(); };
+          if (may) $('[data-free]', m.el).onclick = function () {
+            U.confirmBox(t('vno.freeAsk', p), { danger: true, okText: t('vno.free') }).then(function (ok) { if (ok && !over) call('apiVanDeviceFree', p.wh).then(function () { clearTimeout(timer); tick(); }).catch(function () {}); });
+          };
+        }
+        $('#vnoMsg', m.el).textContent = t('vno.msg', p);
+        timer = setTimeout(tick, 4000);
+      };
+      var busy = false;
+      var tick = function () {
+        if (over || busy) return;
+        busy = true;
+        U.callQuiet(fn, args).then(function (res) { busy = false; stop(resolve, res); }, function (e) {
+          busy = false;
+          if (over) return;
+          if (e && e.code === 'ERR_VAN_NO_WAIT') return show(e.params || {});
+          if (m && e && (e.code === 'ERR_NETWORK' || e.code === 'ERR_BUSY')) { timer = setTimeout(tick, 4000); return; }
+          toast(U.errText(e), 'err');
+          stop(reject, e);
+        });
+      };
+      if (wait) show(wait); else tick();
+    });
+  }
+
   function bindDocActions(el, r) {
     var d = r.doc;
     var after = function (msg) { return function () { toast(msg || t('saved'), 'ok'); U.refreshBadges(); U.refresh(); }; };
@@ -3350,7 +3388,7 @@ window.I18N = {
       submit: function () {
         var issue = !dtInfo(d.DocType).requiresApproval;
         U.confirmBox(issue ? t('doc.confirmIssue') : t('doc.confirmSubmit')).then(function (ok) {
-          if (ok) call('apiDocSubmit', d.DocId).then(after()).catch(noop);
+          if (ok) vanNoCall('apiDocSubmit', [d.DocId]).then(after()).catch(noop);
         });
       },
       approve: function () {
@@ -3501,7 +3539,7 @@ window.I18N = {
       if (!deliver.length) { toast(t('ERR_NO_LINES'), 'err'); return; }
       this.disabled = true;
       var self = this;
-      call('apiDocCreateInvFromSo', d.DocId, deliver, { PaymentType: $('#invPay', m.el).value }).then(function (res) {
+      vanNoCall('apiDocCreateInvFromSo', [d.DocId, deliver, { PaymentType: $('#invPay', m.el).value }]).then(function (res) {
         m.close();
         showWarnings(res.warnings);
         toast(t('doc.invCreated', { no: res.DocNo }), 'ok');
@@ -4476,6 +4514,7 @@ window.I18N = {
         go('doc', { id: res.inv ? res.inv.DocId : res.DocId }, true);
         S.history.push({ name: 'docs', params: { docType: type } });
         if (res.inv) toast(t('doc.invCreated', { no: res.inv.DocNo }), 'ok', 5000);
+        if (res.waitNo) vanNoCall('apiDocSubmit', [res.DocId], res.waitNo).then(function (x) { toast(t('doc.savedNo', { no: x.DocNo, st: t('st.' + x.Status) }), 'ok', 3500); U.refreshBadges(); U.refresh(); }).catch(function () {});
       }).catch(function () { $$('.ed-btns .btn', el).forEach(function (b) { b.disabled = false; }); });
     };
     if ($('#btnSaveDraft')) $('#btnSaveDraft').onclick = function () { save({}); };
