@@ -3249,7 +3249,7 @@ window.I18N = {
         if (a.delete) acts += btn('delete', t('delete'), 'btn-danger', 'trash');
 
         var kv = function (k, v) { return v === '' || v === undefined || v === null ? '' : '<div><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div></div>'; };
-        var html = '<div class="doc-head">' + typeBadge(d.DocType) + '<span class="no">' + esc(docNoText(d.DocNo)) + '</span>' + stBadge(d.Status) + (yesNo(d.NoExpress) ? '<span class="badge">' + esc(t('doc.noExpress')) + '</span>' : '') +
+        var html = '<div class="doc-head">' + typeBadge(d.DocType) + '<span class="no">' + esc(docNoText(d.DocNo)) + '</span>' + stBadge(d.Status) + (d.NoExpress === true || d.NoExpress === 'TRUE' ? '<span class="badge">' + esc(t('doc.noExpress')) + '</span>' : '') +
           payBadge(d) + (d.FulfillStatus ? stBadge(d.FulfillStatus) : '') +
           (d.ReviewStatus ? '<span class="badge ' + esc(d.ReviewStatus === 'PENDING' ? 'PENDING' : d.ReviewStatus) + '">' + esc(t('rv.' + d.ReviewStatus)) + '</span>' : '') +
           '<span class="muted small">v' + esc(d.CurrentVersion) + '</span></div>';
